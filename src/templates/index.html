@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Todo List</h1>
+
+<form action="/add" method="post">
+    <input type="text" name="title" placeholder="Nueva tarea..." required>
+    <button type="submit">Agregar</button>
+</form>
+
+<ul>
+{% for t in tasks %}
+    <li class="{% if t.done %}done{% endif %}">
+        <span>{{ t.title }}</span>
+
+        <div class="actions">
+            <a class="btn" href="/toggle/{{ t.id }}">✔</a>
+            <a class="btn" href="/edit/{{ t.id }}">✏️</a>
+            <a class="btn delete" href="/delete/{{ t.id }}">🗑️</a>
+        </div>
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}
